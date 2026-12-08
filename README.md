@@ -7,9 +7,9 @@
 
 **Grow on LinkedIn on autopilot without getting your account banned. Your AI agent runs your outreach at a human pace, inside hard safety limits.**
 
-https://github.com/user-attachments/assets/9f442593-c025-4f45-9389-252c7502d85d
+https://github.com/user-attachments/assets/10e20219-81d6-480e-8cd4-3f90cd3cff59
 
-▶ The 18-second promo above (1080p, with sound) was made with [ScriptReel](https://github.com/muhammad-hassan-ahmad/scriptreel). A download copy is in [`docs/promo.mp4`](docs/promo.mp4).
+▶ The 18-second promo above (720p, with sound) was made with [ScriptReel](https://github.com/muhammad-hassan-ahmad/scriptreel). A download copy is in [`docs/promo.mp4`](docs/promo.mp4).
 
 SafeReach is a [Claude Code](https://claude.com/claude-code) skill (an Agent Skill, `SKILL.md`). You tell your agent who you sell to, and it runs your LinkedIn and email outreach in the browser you are already logged into:
 
