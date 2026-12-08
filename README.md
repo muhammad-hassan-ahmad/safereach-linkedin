@@ -180,3 +180,5 @@ Built by [Muhammad Hassan](https://github.com/muhammad-hassan-ahmad), founder of
 ## Licence
 
 MIT, see [LICENSE](LICENSE).
+
+*SafeReach is an independent open-source project. It is not affiliated with, endorsed by or sponsored by LinkedIn Corporation. "LinkedIn" is a trademark of LinkedIn Corporation and is used here only to describe what the skill works with.*
