@@ -11,6 +11,8 @@ All of it runs at a human pace, inside hard anti-ban limits, in the browser wher
 
 > Grow on LinkedIn on autopilot, without getting your account restricted.
 
+<p align="center"><a href="docs/promo.mp4"><img src="docs/promo.gif" alt="SafeReach LinkedIn safe automation skill demo video" width="720"></a><br><sub>▶ <a href="docs/promo.mp4">Watch the 18-second video (MP4, with sound)</a></sub></p>
+
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-blue) ![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-orange)
 
