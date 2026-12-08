@@ -1,0 +1,11 @@
+{
+  "name": "safereach-linkedin",
+  "version": "1.0.0",
+  "description": "Safe LinkedIn automation for AI agents: human-paced outreach, personalised notes and DMs, cold email, follow-ups, replies, call booking, company page posts and a daily report, inside hard anti-ban limits.",
+  "author": {"name": "Muhammad Hassan", "url": "https://github.com/muhammad-hassan-ahmad"},
+  "homepage": "https://github.com/muhammad-hassan-ahmad/safereach-linkedin",
+  "repository": "https://github.com/muhammad-hassan-ahmad/safereach-linkedin",
+  "license": "MIT",
+  "keywords": ["linkedin", "outreach", "lead-generation", "automation", "cold-email", "sales"],
+  "skills": "./"
+}

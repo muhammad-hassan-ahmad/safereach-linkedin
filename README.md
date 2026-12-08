@@ -41,6 +41,12 @@ npx skills add muhammad-hassan-ahmad/safereach-linkedin
 
 Then ask your agent: *"set up SafeReach. I sell AI automation to dental clinics in the UK"*. On first use, the skill asks a few setup questions and creates your workspace.
 
+**Claude Code plugin** (one step, Claude Code 2.1.275 or later):
+
+```
+/plugin install safereach-linkedin --marketplace muhammad-hassan-ahmad/safereach-linkedin
+```
+
 ## Quick start
 
 **Claude Code (macOS / Linux / Windows)**

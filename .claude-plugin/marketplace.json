@@ -1,0 +1,8 @@
+{
+  "name": "safereach",
+  "description": "SafeReach: safe LinkedIn outreach automation skill for Claude Code",
+  "owner": {"name": "Muhammad Hassan", "url": "https://github.com/muhammad-hassan-ahmad"},
+  "plugins": [
+    {"name": "safereach-linkedin", "description": "Safe LinkedIn automation: human-paced outreach inside hard anti-ban limits.", "version": "1.0.0", "source": "./", "author": {"name": "Muhammad Hassan"}}
+  ]
+}
