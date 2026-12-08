@@ -1,0 +1,97 @@
+# Repository guard: scans every push to EVERY branch (normal or force push,
+# by anyone: owner or collaborator) and every pull request. Malware can come in
+# through any developer's infected computer, so nobody's push is trusted.
+#
+# The protect-main ruleset (PRs + code-owner review, no force push, no deletion)
+# is the first line; this guard is the second, for anything that gets through:
+#   - the scan uses BOTH the guard.py from the trusted side (the commit before
+#     the push, or the PR's base) and the pushed one, so a push cannot switch
+#     the guard off by editing guard.py;
+#   - any force push fails red (GitHub emails the repository owner);
+#   - a push whose new commit fails the guard is undone automatically: the
+#     branch is put back on the previous commit (if that one passes), and a
+#     brand-new branch that fails is deleted. The pusher's own copy is kept.
+
+name: Guard
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: Block hidden / auto-run code
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Scan with the trusted guard and the pushed guard (reads files only)
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          zero=0000000000000000000000000000000000000000
+          if [ "$EVENT" = pull_request ]; then trusted="$BASE_SHA"
+          elif [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "$BEFORE" != "$zero" ]; then trusted="$BEFORE"
+          else trusted="refs/heads/$DEFAULT_BRANCH"; fi
+          git fetch --no-tags --depth=1 origin "$trusted"
+          if git show FETCH_HEAD:.github/scripts/guard.py > "$RUNNER_TEMP/trusted-guard.py" 2>/dev/null; then
+            echo "Trusted guard ($trusted):"
+            python3 -I "$RUNNER_TEMP/trusted-guard.py"
+          else
+            echo "::warning::No guard.py before this change; only the pushed guard is used."
+          fi
+          echo "Pushed guard:"
+          python3 -I .github/scripts/guard.py
+
+  force-push-alert:
+    name: Flag a push that rewrote history
+    if: github.event_name == 'push' && github.event.forced
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          echo "::error::Force push to ${GITHUB_REF} by ${GITHUB_ACTOR}. If you did not do this, your GitHub account is being misused - see the Security log."
+          exit 1
+
+  restore:
+    name: Undo a push that brought in blocked code
+    needs: guard
+    if: always() && needs.guard.result == 'failure' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      BEFORE: ${{ github.event.before }}
+      AFTER: ${{ github.event.after }}
+    steps:
+      - name: Delete a new branch that fails the guard
+        if: github.event.before == '0000000000000000000000000000000000000000'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q . && git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force-with-lease="refs/heads/${GITHUB_REF_NAME}:${AFTER}" origin ":refs/heads/${GITHUB_REF_NAME}"
+          echo "::error::New branch ${GITHUB_REF_NAME} pushed by ${GITHUB_ACTOR} failed the guard and was deleted. Do not pull or check out ${AFTER}."
+          exit 1
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        with:
+          ref: ${{ github.event.before }}
+      - name: Check that the previous commit is clean
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        run: python3 -I .github/scripts/guard.py
+      - name: Put the branch back on the previous commit
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        run: |
+          git push --force-with-lease="refs/heads/${GITHUB_REF_NAME}:${AFTER}" origin "${BEFORE}:refs/heads/${GITHUB_REF_NAME}"
+          echo "::error::Push to ${GITHUB_REF_NAME} by ${GITHUB_ACTOR} failed the guard and was undone: branch restored to ${BEFORE}. Do not pull or check out ${AFTER}."
+          exit 1
