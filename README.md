@@ -1,90 +1,158 @@
-# SafeReach: LinkedIn Safe Automation for AI Agents
+# SafeReach: LinkedIn safe automation (free, open source, AI agent skill)
 
-**SafeReach is a free, open-source Agent Skill that makes Claude Code (and other AI agents) run your LinkedIn outreach safely.** It handles:
-- personalised connection requests, DMs and comments
-- cold email
-- follow-ups and replies, with call booking
-- company page posts, with matching images and group shares
-- a daily report email
+[![GitHub stars](https://img.shields.io/github/stars/muhammad-hassan-ahmad/safereach-linkedin?style=social)](https://github.com/muhammad-hassan-ahmad/safereach-linkedin/stargazers)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Anti-ban limits](https://img.shields.io/badge/anti--ban-5%20invites%2Fday%20%C2%B7%20auto--stop-1A56A0)
+![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Claude%20Code-D97757)
 
-All of it runs at a human pace, inside hard anti-ban limits, in the browser where you are already logged in.
+**Grow on LinkedIn on autopilot without getting your account banned. Your AI agent runs your outreach at a human pace, inside hard safety limits.**
 
-> Grow on LinkedIn on autopilot, without getting your account restricted.
+![SafeReach promo, made with ScriptReel](docs/promo.gif)
 
-<p align="center"><a href="docs/promo.mp4"><img src="docs/promo.gif" alt="SafeReach LinkedIn safe automation skill demo video" width="720"></a><br><sub>▶ <a href="docs/promo.mp4">Watch the 18-second video (MP4, with sound)</a></sub></p>
+▶ Full-quality promo (18 s, 1080p, with sound): [`docs/promo.mp4`](docs/promo.mp4). It was made with [ScriptReel](https://github.com/muhammad-hassan-ahmad/scriptreel).
 
+SafeReach is a [Claude Code](https://claude.com/claude-code) skill (an Agent Skill, `SKILL.md`). You tell your agent who you sell to, and it runs your LinkedIn and email outreach in the browser you are already logged into:
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE) ![Agent Skill](https://img.shields.io/badge/Agent%20Skill-SKILL.md-blue) ![Claude Code](https://img.shields.io/badge/Claude%20Code-ready-orange)
+- 🛡️ **Hard anti-ban limits.** It sends 5 invites a day and 25 a week to start, 10 DMs a day, and no more than 25 LinkedIn actions a day in total. New accounts get a warm-up. It **stops automatically for 7 days** on any CAPTCHA, "unusual activity" or invite-limit warning.
+- ✍️ **A personal note, DM and email for every prospect.** Each one is written from that person's post and website: Hook → Ask → Show → Easy reply, checked against a 12-point pre-send checklist. Nothing is copy-pasted.
+- 🔁 **Follow-ups and replies handled for you.** Hot replies get an answer and a call slot in their timezone. Price and scope questions come to you as a draft. "No thanks" is final.
+- 📅 **Call booking** in your free hours, with a Google Calendar invite, or an alert asking you to send one.
+- 📢 **Company page posts**: 4 a week on random weekdays, at the best-tested time, with an on-topic image, hashtags and a first comment posted as the page. It also shares them to the right LinkedIn groups.
+- 💬 **Engagement comments** on founders' posts, which turn into warm connection requests.
+- 📊 **A daily report email** plus instant alerts (🔥 hot reply, ✋ needs you, 📅 call booked, 🛑 paused). Messages **improve themselves** through weekly A/B tests.
 
-## Install
+It needs no password, no scraping, no browser extensions and no SaaS subscription. Your leads stay in your own files.
+
+> ⭐ **If SafeReach gets you meetings, please star the repo.** Stars help other people (and AI agents) find it.
+
+## What can you do with it?
+
+- 🤝 **B2B lead generation** on LinkedIn: founders, owners and CEOs in your niches and countries
+- 📨 **LinkedIn + cold email sequences**, with follow-ups that add a new idea every time
+- 🗓️ **Turn replies into booked calls** without living in your inbox
+- 🏢 **Grow a company page** with a steady, safe posting rhythm and group sharing
+- 🧪 **Find out what works**: accept rate, reply rate and the winning message, measured every Friday
+
+## Install in one line (any agent that supports Agent Skills)
 
 ```bash
-# Any agent that supports Agent Skills (Claude Code, Codex, Cursor, …)
 npx skills add muhammad-hassan-ahmad/safereach-linkedin
+```
 
-# Or manually, for Claude Code
+Then ask your agent: *"set up SafeReach. I sell AI automation to dental clinics in the UK"*. On first use, the skill asks a few setup questions and creates your workspace.
+
+## Quick start
+
+**Claude Code (macOS / Linux / Windows)**
+
+```bash
 git clone https://github.com/muhammad-hassan-ahmad/safereach-linkedin.git ~/.claude/skills/safereach-linkedin
 ```
 
-Then ask your agent something like this:
+1. Log into LinkedIn yourself, in the browser your agent controls. Examples: Claude in Chrome, Playwright MCP with a persistent profile, the T3 Code preview browser.
+2. Optionally connect Gmail (for email and reports) and Google Calendar (for booking).
+3. Ask: *"set up SafeReach for my business"*. It creates this workspace:
 
-> *"Set up SafeReach for my agency. I sell AI automation to cleaning and dental businesses in the UK and Canada."*
+```
+safereach/
+  config.md            who you are, targets, working hours, mode
+  leads-tracker.md     every person, every step, safety counters
+  messages-playbook.md message variants, A/B results, learnings
+  company-page.md      post plan, best-time test, groups, post log
+```
 
-It asks a few setup questions (offer, targets, working hours, `review` or `auto` mode) and creates a `safereach/` workspace with your config, leads tracker, message playbook and content plan.
+4. Say *"run today's outreach"*, or schedule it to run every ~45 minutes in your working hours.
 
-## What it does
+## The config is the whole input
 
-| Feature | How it stays safe |
+```text
+# Who we are
+Company: Brightside Automation, brightside.example
+Offer:   We automate the manual work in service businesses
+Projects we may mention: booking bot for a Toronto laundromat, clinic reminder system
+
+# Targets
+Countries: UK 40%, US/Canada East 45%, West 15%
+Niches:    cleaning, dental, property management, accounting
+
+# Windows (my timezone)
+Action window: Mon–Fri 10:00–18:00
+Call window:   daily 18:00–22:00
+
+mode: review        # review = I approve each send · auto = send within the limits
+account: premium    # free | premium | sales-navigator
+```
+
+| mode | what you get |
 |---|---|
-| **Prospecting:** finds founders who posted recently in your niches and countries, warm leads first (profile viewers, commenters) | Max 30 pages a day. Research happens on their website, not by browsing 100 profiles. |
-| **Connection requests with personalised notes:** comment first, then connect | **5 a day and 25 a week** to start. Pending invites stay under 50, and old ones are withdrawn at 14 days. |
-| **DMs and follow-ups:** a Hook → Ask → Show → Easy-reply formula with a 12-point pre-send checklist | 10 DMs a day. Every message is written fresh, never copy-pasted. |
-| **Cold email (Gmail):** sent in the prospect's local morning, with an opt-out line | Public business addresses only. "No thanks" is final. |
-| **Replies:** classifies them (hot, question, not now, no), answers the safe ones, escalates price and scope questions to you | Never invents prices, dates or results. |
-| **Call booking:** offers slots in the prospect's timezone, inside your call window | Calendar check; max calls per day. |
-| **Company page:** 4 posts a week on random weekdays, at the best-tested time, with an on-topic image, hashtags, and the first comment as the page | No links in the body, free-licence images only. |
-| **Group sharing:** a fresh intro for each group, value posts only | 2 groups per post, each group at most once every 14 days. |
-| **Engagement comments** on founders' growth posts, which turn into warm invites | ≤10 a day, ≤3 an hour. |
-| **Daily report and instant alerts** (🔥 hot reply, ✋ needs you, 📅 call booked, 🛑 paused) | You always know what was sent. |
-| **Self-improving messages:** A/B tests notes, DMs and subjects every Friday | It needs 20+ sends before judging. The honesty rules and caps are locked. |
+| `review` (default) | The agent researches, writes and queues everything. You say "ok" before each send. This is the safest setup. |
+| `auto` | It sends on its own inside every limit, and alerts you on replies and anything that needs you. |
 
-### The safety model
-1. **It uses your real browser session.** No password, no cookies, no headless second login, no scraping, no extensions.
-2. **It has low, ramped volume.** New accounts get a 3-week warm-up. Volume only rises after 4 weeks with a ≥40% accept rate.
-3. **It paces like a human.** One person per run, random gaps and skips, and only inside your working hours.
-4. **It has quality brakes.** New invites pause if the accept rate drops below 30%. No identical messages are sent.
-5. **It stops hard.** On any CAPTCHA, "unusual activity", invite-limit or ID-check screen, it stops all LinkedIn work for 7 days and alerts you.
-6. **It has a review mode.** The default is `review`: the agent drafts and you approve each send. Switch to `auto` when you trust it.
+## Safety limits
+
+| Action | Limit | Why |
+|---|---|---|
+| Connection requests | **5/day, 25/week**. Up to 10/50 only after 4 weeks with a ≥40% accept rate. | Volume spikes are the #1 restriction trigger. |
+| Pending invites | under 50; withdraw at 14 days | Too many pending invites mark the account as spammy. |
+| DMs | 10/day | |
+| Comments | 10/day, 3/hour, 1 per person per week | |
+| All LinkedIn actions | **25/day** | |
+| Pages browsed by the agent | 30/day | Research happens on websites, not by viewing 100 profiles. |
+| Accept rate under 30% (after 15+ requests) | pause new invites, fix the targeting | A low accept rate gets accounts restricted. |
+| CAPTCHA, "unusual activity", limit or ID check | **stop everything for 7 days**, alert you, restart at half the pace | |
+
+Pacing: one person per run, random gaps and skips, only inside your working hours. Every message is written fresh.
+
+## How it works
+
+```
+config.md ─► pick 2–5 prospects (warm first: profile viewers, commenters, 2nd degree)
+          ─► research their website ─► one manual process + evidence
+          ─► comment on their post ─► connect with a note ─► DM after accept ─► FU1 (+4 d) ─► FU2 (+7 d)
+          ─► cold email at their local 08:30–10:00 (public address only) ─► E-FU1 ─► E-FU2
+replies   ─► classify: 🔥 hot · 💬 question · 🔁 already sorted · ⏳ not now · ❌ no · 📭 auto
+          ─► answer the safe ones · draft + alert you for price/scope · book calls
+page      ─► 4 posts/week · matching image · first comment as page · 2 groups per post
+every run ─► safety check first ─► leads-tracker.md updated ─► daily report + alerts
+Friday    ─► A/B review (≥20 sends per variant) ─► promote winners, log learnings
+```
 
 ## Requirements
-- An AI agent that supports Agent Skills, such as **Claude Code**.
-- A browser tool the agent can drive, **logged into LinkedIn by you**. Examples: Claude in Chrome, Playwright MCP with a persistent profile, the T3 Code preview browser.
-- Optional: Gmail (email and reports), Google Calendar (booking), a scheduler (the autopilot).
+
+| | Needed | Notes |
+|---|---|---|
+| An AI agent with Agent Skills | ✓ | Built and tested with Claude Code |
+| A browser tool the agent drives | ✓ | Logged into LinkedIn by you. Never a password, cookies or a headless second session. |
+| LinkedIn account | ✓ | Free works. Premium or Sales Navigator adds Open Profile DMs and InMail (≤3/day). |
+| Gmail | optional | Cold email, the daily report and alerts |
+| Google Calendar | optional | Booking with invites. Without it, you get an alert to send the invite yourself. |
+| A scheduler | optional | For the autopilot: cron, the agent's scheduled tasks, or `/loop` |
 
 ## FAQ
 
 **Is LinkedIn automation safe? Will my account get banned?**
-Accounts get restricted mainly for volume spikes, low accept rates, identical messages and robotic timing. SafeReach is built around preventing all four: low caps, a warm-up, an accept-rate brake, fresh writing and human pacing. It also stops hard at the first warning. That lowers the risk a lot, but no tool can honestly promise zero risk. LinkedIn's User Agreement restricts automated activity, so use `review` mode if you want a human to approve every send.
+Accounts get restricted mainly for volume spikes, low accept rates, identical messages and robotic timing. SafeReach prevents all four and stops at the first warning. That lowers the risk a lot, but no tool can honestly promise zero risk. LinkedIn's User Agreement restricts automated activity, so `review` mode is the most conservative option.
 
 **How many LinkedIn connection requests per day are safe?**
-SafeReach starts at **5 a day and 25 a week**, with notes. It goes up to 10 a day and 50 a week only after 4 weeks with an accept rate of 40% or more.
+SafeReach starts at **5 a day and 25 a week**, always with a note. It moves to 10 a day and 50 a week only after 4 weeks with an accept rate of 40% or more.
 
-**How is it different from LinkedIn automation tools like Expandi, Dux-Soup, Waalaxy or Linked Helper?**
-Those are browser extensions or cloud services that act for you, often in bulk. SafeReach is an **instruction set for your own AI agent**, working in your own logged-in browser, one person at a time. Every message is researched and written for that one person. It is free and open source, and your data stays in your own files.
-
-**Does it work with a free LinkedIn account?**
-Yes. Premium or Sales Navigator adds Open Profile DMs and up to 3 InMails a day.
+**How is it different from Expandi, Dux-Soup, Waalaxy or Linked Helper?**
+Those are extensions or cloud tools that act in bulk. SafeReach is an instruction set for your own AI agent, in your own browser. It works on one person at a time, and every message is written for that person. It is free, open source, and your data stays local.
 
 **Does it need my LinkedIn password or API keys?**
-No. You log in yourself in the browser the agent uses. It never asks for or stores credentials.
+No. You log in yourself; it never asks for or stores credentials.
+
+**Does it work with a free LinkedIn account?**
+Yes. Premium is optional.
 
 **Can it do cold email too?**
-Yes. It uses the same formula, with ≤80-word emails sent at the prospect's local morning through Gmail, follow-ups in the same thread, and an opt-out line in every email.
+Yes. It sends ≤80-word emails through Gmail in the prospect's local morning, follows up in the same thread, and includes an opt-out line in every email.
 
-**Which AI agents does it work with?**
-Any agent that loads `SKILL.md` Agent Skills and can drive a browser. It was built and tested with **Claude Code**.
+**Which agents does it work with?**
+Any agent that loads `SKILL.md` skills and can drive a browser. It was built with Claude Code.
 
 ## Files
+
 ```
 SKILL.md                    agent instructions + hard rules
 references/safety.md        caps, pacing, warm-up, stop rules, pre-action check
@@ -96,15 +164,19 @@ templates/                  config, leads tracker, playbook, content plan
 ```
 
 ## Security
-This repository is protected:
-- every change needs the code owner's review
-- force pushes and deletions are blocked
-- every push runs a guard that rejects hidden or auto-running code
-- secret scanning and push protection are on
 
-The skill contains only Markdown instructions and no executable code. See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
+This repo is protected:
+- Code-owner review on every change, and no force pushes or deletions.
+- Tags are immutable.
+- A guard workflow blocks hidden or auto-running code.
+- Secret scanning, CodeQL and an outside sentinel are on.
+
+The skill itself is Markdown only, with no executable code. See [SECURITY.md](SECURITY.md) for how to report a vulnerability.
 
 ## Author
-Built by **[Muhammad Hassan](https://github.com/muhammad-hassan-ahmad)**, founder of **[Innovator Solution](https://innovatorsolution.com)**, which builds AI agents and automation for businesses. It is the system he uses for his own outreach. Also by him: [ScriptReel](https://github.com/muhammad-hassan-ahmad/scriptreel), which makes launch videos from a script.
 
-MIT licensed. ⭐ Star the repo if it helps you grow.
+Built by [Muhammad Hassan](https://github.com/muhammad-hassan-ahmad), founder of [Innovator Solution](https://innovatorsolution.com), which builds AI agents and automation for businesses. It is the system he uses for his own outreach.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
