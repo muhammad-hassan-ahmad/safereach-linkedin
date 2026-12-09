@@ -1,11 +1,18 @@
-# SafeReach: LinkedIn safe automation (free, open source, AI agent skill)
+<h1 align="center">SafeReach: LinkedIn safe automation (free, open source, AI agent skill)</h1>
 
-[![GitHub stars](https://img.shields.io/github/stars/muhammad-hassan-ahmad/safereach-linkedin?style=social)](https://github.com/muhammad-hassan-ahmad/safereach-linkedin/stargazers)
-![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Anti-ban limits](https://img.shields.io/badge/anti--ban-5%20invites%2Fday%20%C2%B7%20auto--stop-1A56A0)
-![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Claude%20Code-D97757)
-
-**Grow on LinkedIn on autopilot without getting your account banned. Your AI agent runs your outreach at a human pace, inside hard safety limits.**
+<p align="center">
+  <a href="https://github.com/muhammad-hassan-ahmad/safereach-linkedin/stargazers"><img src="https://img.shields.io/github/stars/muhammad-hassan-ahmad/safereach-linkedin?style=social" alt="GitHub stars" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License: MIT" />
+  <img src="https://img.shields.io/badge/anti--ban-5%20invites%2Fday%20%C2%B7%20auto--stop-1A56A0" alt="Anti-ban limits" />
+  <img src="https://img.shields.io/badge/Agent%20Skill-Claude%20Code-D97757" alt="Agent Skill" />
+</p>
+<p align="center">
+  <a href="https://innovatorsolution.com/open-source/safereach/"><img src="https://img.shields.io/badge/Website-1a1a1a?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" /></a>
+  <a href="https://github.com/muhammad-hassan-ahmad/safereach-linkedin/releases"><img src="https://img.shields.io/badge/Releases-1a1a1a?style=for-the-badge&logo=github&logoColor=white" alt="Releases" /></a>
+  <a href="https://github.com/muhammad-hassan-ahmad/safereach-linkedin/discussions"><img src="https://img.shields.io/badge/Discussions-1a1a1a?style=for-the-badge&logo=github&logoColor=white" alt="Discussions" /></a>
+  <a href="https://innovatorsolution.com/#contact"><img src="https://img.shields.io/badge/Book_a_call-1a1a1a?style=for-the-badge&logo=googlecalendar&logoColor=white" alt="Book a call" /></a>
+</p>
+<p align="center"><strong>Grow on LinkedIn on autopilot without getting your account banned.<br>Your AI agent runs your outreach at a human pace, inside hard safety limits.</strong></p>
 
 https://github.com/user-attachments/assets/10e20219-81d6-480e-8cd4-3f90cd3cff59
 
@@ -24,6 +31,26 @@ SafeReach is a [Claude Code](https://claude.com/claude-code) skill (an Agent Ski
 It needs no password, no scraping, no browser extensions and no SaaS subscription. Your leads stay in your own files.
 
 > ⭐ **If SafeReach gets you meetings, please star the repo.** Stars help other people (and AI agents) find it.
+
+## Want this done for you?
+
+SafeReach is free and stays free: MIT licensed, every feature open, no paid tier.
+
+If you would rather have it set up and tuned for your niche, or want AI agents and automation for other parts of your business, [Innovator Solution](https://innovatorsolution.com) (the team behind SafeReach) does it for you.
+
+**[📅 Book a free call →](https://innovatorsolution.com/#contact)**
+
+## SafeReach vs a LinkedIn automation tool
+
+| | SafeReach | A typical LinkedIn automation SaaS |
+|---|---|---|
+| Price | **Free** (MIT) | Monthly subscription per seat |
+| Your LinkedIn password | **Never asked for** | Often given to their cloud |
+| Where it runs | **Your own browser**, already logged in | Their servers or a browser extension |
+| Volume | **5 invites a day to start**, 25 a week, hard cap | High volume by default |
+| On a CAPTCHA or warning | **Stops for 7 days** and alerts you | Often keeps going |
+| Messages | **Written per person** from their post and website | Templates with `{first_name}` |
+| Your leads | **In your own files** | In their database |
 
 ## What can you do with it?
 
@@ -182,6 +209,12 @@ The skill itself is Markdown only, with no executable code. See [SECURITY.md](SE
 ## Author
 
 Built by [Muhammad Hassan](https://github.com/muhammad-hassan-ahmad), founder of [Innovator Solution](https://innovatorsolution.com), which builds AI agents and automation for businesses. It is the system he uses for his own outreach.
+
+## More open-source skills by the same author
+
+- 🎬 **[ScriptReel](https://github.com/muhammad-hassan-ahmad/scriptreel)**: write a script, get a launch video with a local AI voiceover, 3D models and music. SafeReach's promo video was made with it.
+
+⭐ Star the repos you find useful and **Watch → Releases** to hear about new versions.
 
 ## Licence
 
