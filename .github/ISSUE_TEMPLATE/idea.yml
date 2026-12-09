@@ -1,0 +1,16 @@
+name: Idea or feature request
+description: Suggest something new for SafeReach
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For example a new message test, a safety rule or support for another email or calendar tool.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it help?
+      description: The problem it solves for you.
