@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{font-family:Inter,"SF Pro Display",-apple-system,Helvetica,Arial,sans-serif;color:#f4f6fa;
+background:radial-gradient(900px 600px at 0% 100%,#0f2f5c 0%,transparent 60%),radial-gradient(700px 500px at 85% 45%,#123a6e 0%,transparent 60%),#070b14;position:relative}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#9fb8e0;opacity:.35}
+.l{position:absolute;left:68px;top:150px}
+h1{font-size:104px;font-weight:800;letter-spacing:-3px;line-height:1}
+.tag{margin-top:26px;font-size:42px;font-weight:700;color:#5aa2ff}
+.tag b{font-weight:400;margin:0 14px;color:#5aa2ff}
+.sub{margin-top:26px;font-size:28px;line-height:1.7;color:#c9d3e3}
+.cmd{margin-top:36px;display:inline-block;background:#2f7dee;color:#04101f;font-weight:700;font-size:25px;padding:16px 22px;border-radius:12px;width:492px}
+.r{position:absolute;left:820px;top:120px;width:360px;height:400px}
+.card{position:absolute;background:#0f1a2c;border:1px solid #27406a;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:18px 20px;width:300px}
+.row{display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#5aa2ff,#1a56a0)}
+.ln{height:10px;border-radius:5px;background:#2a3d5c;margin:6px 0}
+.ok{color:#5ce39a;font-weight:700;font-size:17px}
+.c1{left:0;top:30px}.c2{left:60px;top:170px}
+.meter{position:absolute;left:20px;top:300px;width:320px;background:#0f1a2c;border:1px solid #27406a;border-radius:14px;padding:14px 18px;font-size:16px;color:#c9d3e3}
+.bar{height:10px;border-radius:5px;background:#22324d;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:#5ce39a}
+.shield{position:absolute;left:265px;top:-10px;width:110px}
+</style></head><body>
+<div class="stars" id="s"></div>
+<div class="l">
+<h1>SafeReach</h1>
+<div class="tag">LinkedIn on autopilot<b>·</b>no ban</div>
+<div class="sub">Human-paced invites, DMs, replies, call booking<br>Free &amp; open source · an AI agent skill</div>
+<div class="cmd">npx skills add …/safereach-linkedin</div>
+</div>
+<div class="r">
+ <div class="card c1"><div class="row"><div class="av"></div><div style="flex:1"><div class="ln" style="width:70%"></div><div class="ln" style="width:45%"></div></div></div>
+  <div style="margin-top:14px" class="ok">✓ Personal note sent</div></div>
+ <div class="card c2"><div class="row"><div class="av" style="background:linear-gradient(135deg,#5ce39a,#1f8a55)"></div><div style="flex:1"><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div></div></div>
+  <div style="margin-top:14px" class="ok">📅 Call booked</div></div>
+ <div class="meter">Invites today: 2 / 5 · auto-stop<div class="bar"><i></i></div></div>
+ <svg class="shield" viewBox="0 0 100 116"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa2ff"/><stop offset="1" stop-color="#1a56a0"/></linearGradient></defs>
+ <path d="M50 4 L92 20 V56 C92 84 72 102 50 112 C28 102 8 84 8 56 V20 Z" fill="url(#g)" stroke="#9cc6ff" stroke-width="2"/>
+ <path d="M31 58 L45 72 L71 44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<script>let s=document.getElementById('s'),x=7;for(let i=0;i<70;i++){x=(x*9301+49297)%233280;let a=x/233280;x=(x*9301+49297)%233280;let b=x/233280;let e=document.createElement('i');e.style.left=(a*1280)+'px';e.style.top=(b*640)+'px';s.appendChild(e)}</script>
+</body></html>
