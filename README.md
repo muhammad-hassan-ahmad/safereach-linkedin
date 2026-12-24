@@ -57,7 +57,7 @@ git clone https://github.com/muhammad-hassan-ahmad/safereach-linkedin.git ~/.cla
 
 1. Log into LinkedIn yourself, in the browser your agent controls. Examples: Claude in Chrome, Playwright MCP with a persistent profile, the T3 Code preview browser.
 2. Optionally connect Gmail (for email and reports) and Google Calendar (for booking).
-3. Ask: *"set up SafeReach for my business"*. It creates this workspace:
+3. Ask: *"set up SafeReach for my business"*. It creates this workspace (see [`templates/config.example.md`](templates/config.example.md) for a filled-in `config.md` for a fictional business):
 
 ```
 safereach/
@@ -166,7 +166,7 @@ references/outreach.md      prospecting, message formula, checklist, email, comm
 references/replies.md       reply handling and call booking
 references/company-page.md  page posts, images, hashtags, group sharing
 references/reporting.md     daily report and alerts
-templates/                  config, leads tracker, playbook, content plan
+templates/                  config (+ a filled-in example), leads tracker, playbook, content plan
 ```
 
 ## Security
